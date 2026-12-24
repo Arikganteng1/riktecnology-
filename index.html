@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIKTECNOLOGY (RTGY) - Katalog Game & APK</title>
+  <style>
+    :root {
+      --bg: #0f1110;
+      --surface: #181b19;
+      --surface-2: #202421;
+      --border: #2a2f2c;
+      --text: #f3f5f4;
+      --muted: #98a29d;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      background: var(--accent);
+      color: #07120a;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      padding: 7px 9px;
+      border-radius: 10px;
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name strong {
+      font-size: 16px;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-name span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Search */
+    .search-box {
+      margin: 14px 0 12px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px 12px 40px;
+      border-radius: 999px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+    }
+
+    .section-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Featured Card */
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .featured-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+    }
+
+    .featured-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .featured-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .item-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .item-info p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn-download {
+      display: inline-block;
+      background: var(--accent);
+      color: #07120a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    /* List Items */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .rank {
+      width: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .list-item .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .list-item .item-info h3 {
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .disclaimer {
+      margin: 18px 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 0;
+      font-size: 14px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 17, 16, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0 10px;
+    }
+
+    .nav-item {
+      text-align: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-row">
+      <a href="#" class="brand">
+        <div class="logo-badge">RTGY</div>
+        <div class="brand-name">
+          <strong>RIKTECNOLOGY</strong>
+          <span>Katalog Game & APK</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari game, APK & tools..." />
+    </div>
+
+    <div class="tabs" id="categoryTabs">
+      <button class="tab-btn active" data-cat="Semua">Untuk Anda</button>
+      <button class="tab-btn" data-cat="Games">Games</button>
+      <button class="tab-btn" data-cat="Android Apps">Android Apps</button>
+      <button class="tab-btn" data-cat="Tools">Tools</button>
+    </div>
+
+    <div class="section-head">
+      <h2>Pilihan Editor</h2>
+      <span class="section-note">RTGY Official</span>
+    </div>
+    <div id="featuredContainer"></div>
+
+    <div class="section-head">
+      <h2>Terpopuler Minggu Ini</h2>
+      <span class="section-note" id="countLabel">0 item</span>
+    </div>
+    <div class="list" id="listContainer"></div>
+
+    <div class="disclaimer">
+      ℹ️ <strong>Cara Download:</strong> Klik tombol <strong>Unduh</strong>, kamu akan diarahkan ke halaman verifikasi (SafelinkU) sebentar sebelum masuk ke link file asli.
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <div class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">🏠<br>Beranda</div>
+      <div class="nav-item" onclick="document.getElementById('searchInput').focus()">🔍<br>Jelajah</div>
+      <div class="nav-item" onclick="alert('Kirim request game lewat WA / Telegram admin RTGY!')">➕<br>Request</div>
+    </div>
+  </nav>
+
+  <script>
+    let allItems = [];
+    let currentCategory = "Semua";
+
+    async function loadData() {
+      try {
+        const res = await fetch("./games.json");
+        allItems = await res.json();
+        render();
+      } catch (err) {
+        document.getElementById("listContainer").innerHTML =
+          '<div class="empty">Gagal memuat data games.json.</div>';
+      }
+    }
+
+    function render() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      const filtered = allItems.filter(item => {
+        const matchCat = currentCategory === "Semua" || item.category === currentCategory;
+        const matchSearch =
+          item.title.toLowerCase().includes(keyword) ||
+          item.dev.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      const featuredEl = document.getElementById("featuredContainer");
+      const listEl = document.getElementById("listContainer");
+      const countEl = document.getElementById("countLabel");
+
+      countEl.textContent = `${filtered.length} item`;
+
+      if (filtered.length === 0) {
+        featuredEl.innerHTML = "";
+        listEl.innerHTML = '<div class="empty">Tidak ada game/aplikasi yang cocok.</div>';
+        return;
+      }
+
+      const featured = filtered.find(i => i.featured) || filtered[0];
+      featuredEl.innerHTML = `
+        <div class="featured-card">
+          <div class="featured-img-wrap">
+            <img src="${featured.thumbnail}" alt="${featured.title}" />
+            ${featured.badge ? `<span class="badge">${featured.badge}</span>` : ""}
+          </div>
+          <div class="featured-body">
+            <div class="item-info">
+              <h3>${featured.title}</h3>
+              <p>${featured.dev} · ${featured.size}</p>
+            </div>
+            <a class="btn-download" href="${featured.downloadUrl}" target="_blank" rel="noopener noreferrer">Unduh</a>
+          </div>
+        </div>
+      `;
+
+      listEl.innerHTML = filtered
+        .map(
+          (item, index) => `
+          <div class="list-item">
+            <div class="rank">${index + 1}</div>
+            <img class="thumb" src="${item.thumbnail}" alt="${item.title}" />
+            <div class="item-info">
+              <h3>${item.title}</h3>
+              <p>${item.category} · ${item.size} · ${item.dev}</p>
+            </div>
+            <a class="btn-download" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer">Unduh</a>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        render();
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
