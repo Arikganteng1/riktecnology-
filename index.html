@@ -15,7 +15,7 @@
       --accent: #22c55e;
       --accent-dark: #16a34a;
       --accent-soft: rgba(34, 197, 94, 0.14);
-      --gold: #eab308;
+      --danger: #ef4444;
     }
 
     * {
@@ -29,6 +29,7 @@
       background: var(--bg);
       color: var(--text);
       padding-bottom: 84px;
+      min-height: 100vh;
     }
 
     .container {
@@ -37,7 +38,104 @@
       padding: 0 16px;
     }
 
-    /* Header */
+    /* ===== AUTH GATE (HALAMAN LOGIN / DAFTAR AWAL) ===== */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.12), transparent 55%), var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: #07120a;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .auth-error {
+      color: var(--danger);
+      font-size: 12px;
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+
+    .auth-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* ===== MAIN APP ===== */
+    .hidden {
+      display: none !important;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -277,6 +375,42 @@
       color: #fff;
     }
 
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      color: #07120a;
+      padding: 11px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      flex: 1;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* List Items */
     .list {
       display: flex;
@@ -375,7 +509,7 @@
       color: var(--accent);
     }
 
-    /* Account Modal */
+    /* Modal Profil */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -467,57 +601,9 @@
       transition: width 0.25s ease;
     }
 
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      outline: none;
-    }
-
     .modal-actions {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-secondary {
-      flex: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      flex: 1;
-      background: var(--accent);
-      border: none;
-      color: #07120a;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .toast {
@@ -547,65 +633,112 @@
 </head>
 <body>
 
-  <header>
-    <div class="container header-row">
-      <a href="#" class="brand">
+  <!-- ===== 1. HALAMAN LOGIN / DAFTAR WAJIB DI AWAL ===== -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
         <div class="logo-badge">RTGY</div>
         <div class="brand-name">
           <strong>RIKTECNOLOGY</strong>
-          <span>Katalog Game & APK</span>
+          <span>Masuk untuk akses katalog game & APK</span>
         </div>
-      </a>
-      <button class="account-chip" id="headerAccountBtn" onclick="openAccountModal()">
-        <span id="headerUsername">Guest</span>
-        <span class="lvl-pill" id="headerLevel">Lv.1</span>
-      </button>
-    </div>
-  </header>
+      </div>
 
-  <main class="container">
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Cari game, APK & tools..." />
-    </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">Login</button>
+        <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthMode('register')">Daftar</button>
+      </div>
 
-    <div class="tabs" id="categoryTabs">
-      <button class="tab-btn active" data-cat="Semua">Untuk Anda</button>
-      <button class="tab-btn" data-cat="Games">Games</button>
-      <button class="tab-btn" data-cat="Android Apps">Android Apps</button>
-      <button class="tab-btn" data-cat="Tools">Tools</button>
-    </div>
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group hidden" id="groupName">
+          <label for="authName">Nama / Username</label>
+          <input type="text" id="authName" placeholder="Contoh: Tuan Arik" />
+        </div>
 
-    <div class="section-head">
-      <h2>Pilihan Editor</h2>
-      <span class="section-note">RTGY Official</span>
-    </div>
-    <div id="featuredContainer"></div>
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" placeholder="nama@gmail.com" required />
+        </div>
 
-    <div class="section-head">
-      <h2>Terpopuler Minggu Ini</h2>
-      <span class="section-note" id="countLabel">0 item</span>
-    </div>
-    <div class="list" id="listContainer"></div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Minimal 4 karakter" required />
+        </div>
 
-    <div class="disclaimer">
-      ℹ️ <strong>Cara Download:</strong> Klik tombol <strong>Unduh</strong> untuk menambah XP akunmu, lalu kamu akan diarahkan ke halaman verifikasi (SafelinkU) sebelum masuk ke link file asli.
-    </div>
-  </main>
+        <div class="auth-error" id="authError"></div>
 
-  <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <div class="nav-item active" id="navHome" onclick="setNav('home')">🏠<br>Beranda</div>
-      <div class="nav-item" id="navAccount" onclick="setNav('account')">👤<br>Akun</div>
-      <div class="nav-item" id="navRequest" onclick="setNav('request')">➕<br>Request</div>
-    </div>
-  </nav>
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Masuk Sekarang</button>
+      </form>
 
-  <!-- Modal Akun / Login / Daftar -->
+      <div class="auth-note">
+        Semua akun baru otomatis masuk <strong>Mode Free</strong> dengan UID & Level pribadi.<br />
+        Data tersimpan di browser perangkat ini.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. HALAMAN UTAMA KATALOG ===== -->
+  <div id="mainApp" class="hidden">
+    <header>
+      <div class="container header-row">
+        <a href="#" class="brand">
+          <div class="logo-badge">RTGY</div>
+          <div class="brand-name">
+            <strong>RIKTECNOLOGY</strong>
+            <span>Katalog Game & APK</span>
+          </div>
+        </a>
+        <button class="account-chip" onclick="openAccountModal()">
+          <span id="headerUsername">Akun</span>
+          <span class="lvl-pill" id="headerLevel">FREE · Lv.1</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari game, APK & tools..." />
+      </div>
+
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="Semua">Untuk Anda</button>
+        <button class="tab-btn" data-cat="Games">Games</button>
+        <button class="tab-btn" data-cat="Android Apps">Android Apps</button>
+        <button class="tab-btn" data-cat="Tools">Tools</button>
+      </div>
+
+      <div class="section-head">
+        <h2>Pilihan Editor</h2>
+        <span class="section-note">RTGY Official</span>
+      </div>
+      <div id="featuredContainer"></div>
+
+      <div class="section-head">
+        <h2>Terpopuler Minggu Ini</h2>
+        <span class="section-note" id="countLabel">0 item</span>
+      </div>
+      <div class="list" id="listContainer"></div>
+
+      <div class="disclaimer">
+        ℹ️ <strong>Cara Download:</strong> Klik tombol <strong>Unduh</strong> untuk menambah XP akunmu, lalu kamu akan diarahkan ke halaman verifikasi (SafelinkU) sebelum masuk ke link file asli.
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <div class="nav-item active" id="navHome" onclick="setNav('home')">🏠<br>Beranda</div>
+        <div class="nav-item" id="navAccount" onclick="setNav('account')">👤<br>Akun</div>
+        <div class="nav-item" id="navRequest" onclick="setNav('request')">➕<br>Request</div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Modal Profil Akun -->
   <div class="modal-backdrop" id="accountModal" onclick="handleBackdropClick(event)">
     <div class="modal">
       <div class="modal-head">
-        <h3>Akun & Level RTGY</h3>
+        <h3>Profil & Level RTGY</h3>
         <button class="close-btn" onclick="closeAccountModal()">✕</button>
       </div>
 
@@ -615,11 +748,19 @@
           <strong id="modalUsername">-</strong>
         </div>
         <div class="profile-row">
+          <span>Email</span>
+          <span id="modalEmail">-</span>
+        </div>
+        <div class="profile-row">
           <span>UID</span>
           <span class="mono" id="modalUid">-</span>
         </div>
         <div class="profile-row">
-          <span>Tier / Level</span>
+          <span>Status / Tier</span>
+          <strong id="modalTier">Free</strong>
+        </div>
+        <div class="profile-row">
+          <span>Level & Rank</span>
           <strong id="modalLevel">-</strong>
         </div>
         <div class="profile-row">
@@ -631,36 +772,20 @@
         </div>
       </div>
 
-      <form id="accountForm" onsubmit="saveAccount(event)">
-        <div class="form-group">
-          <label for="inputUsername">Username / Nama Akun</label>
-          <input type="text" id="inputUsername" placeholder="Contoh: Tuan Arik" required />
-        </div>
-        <div class="form-group">
-          <label for="inputEmail">Email (opsional, untuk deteksi Developer)</label>
-          <input type="email" id="inputEmail" placeholder="arikstor999@gmail.com" />
-        </div>
-        <div class="form-group">
-          <label for="inputTier">Mode Akun</label>
-          <select id="inputTier">
-            <option value="Free">Free</option>
-            <option value="Premium">Premium</option>
-            <option value="Developer">Developer (ARIK[TGY])</option>
-          </select>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary" onclick="copyUid()">Salin UID</button>
-          <button type="button" class="btn-secondary" onclick="resetAccount()">Reset Akun</button>
-          <button type="submit" class="btn-primary">Simpan / Login</button>
-        </div>
-      </form>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="copyUid()">Salin UID</button>
+        <button type="button" class="btn-danger" onclick="logout()">Logout</button>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "rtgy_account_v1";
+    const DEV_EMAIL = "arikstor999@gmail.com";
+    const USERS_KEY = "rtgy_users_db_v1";
+    const SESSION_KEY = "rtgy_session_email_v1";
+
     const FALLBACK_IMG =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
@@ -672,13 +797,30 @@
         </svg>`
       );
 
+    let authMode = "login";
     let allItems = [];
     let currentCategory = "Semua";
-    let userAccount = initAccount();
+    let currentUser = null;
+
+    function getUsersDB() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveUsersDB(db) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(db));
+    }
 
     function generateUid() {
       const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
       return `RTGY-${Date.now().toString(36).toUpperCase()}-${rand}`;
+    }
+
+    function isDevEmail(email) {
+      return email.toLowerCase().trim() === DEV_EMAIL;
     }
 
     function computeLevel(xp, tier) {
@@ -693,53 +835,113 @@
       return { level, rank, percent };
     }
 
-    function initAccount() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.uid) return parsed;
-        }
-      } catch (_) {}
-
-      const fresh = {
-        uid: generateUid(),
-        username: "Guest",
-        email: "",
-        tier: "Free",
-        xp: 0,
-        downloads: 0
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-      return fresh;
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("groupName").classList.toggle("hidden", mode === "login");
+      document.getElementById("authSubmitBtn").textContent =
+        mode === "login" ? "Masuk Sekarang" : "Daftar Akun";
+      document.getElementById("authError").textContent = "";
     }
 
-    function saveAccountStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userAccount));
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("authError");
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value;
+
+      if (!email || password.length < 4) {
+        errEl.textContent = "Email wajib diisi & password minimal 4 karakter.";
+        return;
+      }
+
+      const db = getUsersDB();
+      const tier = isDevEmail(email) ? "Developer" : "Free";
+
+      if (authMode === "register") {
+        if (db[email]) {
+          errEl.textContent = "Email ini sudah terdaftar. Silakan Login.";
+          return;
+        }
+        db[email] = {
+          uid: generateUid(),
+          username: name || (tier === "Developer" ? "ARIK[TGY]" : email.split("@")[0]),
+          email,
+          password,
+          tier,
+          xp: 0,
+          downloads: 0
+        };
+        saveUsersDB(db);
+        loginSuccess(db[email]);
+      } else {
+        const user = db[email];
+        if (!user) {
+          errEl.textContent = "Akun belum terdaftar. Klik tab Daftar dulu.";
+          return;
+        }
+        if (user.password !== password) {
+          errEl.textContent = "Password salah.";
+          return;
+        }
+        // Pastikan tier selalu terkunci sesuai email
+        user.tier = tier;
+        db[email] = user;
+        saveUsersDB(db);
+        loginSuccess(user);
+      }
+    }
+
+    function loginSuccess(user) {
+      currentUser = user;
+      localStorage.setItem(SESSION_KEY, user.email);
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
       renderAccountUI();
+      if (allItems.length === 0) loadData();
+      showToast(`Selamat datang, ${user.username}!`);
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      closeAccountModal();
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("authPassword").value = "";
+      showToast("Berhasil logout");
+    }
+
+    function checkSession() {
+      const savedEmail = localStorage.getItem(SESSION_KEY);
+      if (!savedEmail) return;
+      const db = getUsersDB();
+      if (db[savedEmail]) {
+        db[savedEmail].tier = isDevEmail(savedEmail) ? "Developer" : "Free";
+        loginSuccess(db[savedEmail]);
+      }
     }
 
     function renderAccountUI() {
-      const info = computeLevel(userAccount.xp || 0, userAccount.tier || "Free");
-      const displayLabel =
-        userAccount.tier === "Developer"
-          ? `${userAccount.username} · DEV`
-          : userAccount.username;
+      if (!currentUser) return;
+      const info = computeLevel(currentUser.xp || 0, currentUser.tier);
+      const badgeText = currentUser.tier === "Developer" ? `DEV · Lv.${info.level}` : `FREE · Lv.${info.level}`;
 
-      document.getElementById("headerUsername").textContent = displayLabel;
-      document.getElementById("headerLevel").textContent = `Lv.${info.level}`;
+      document.getElementById("headerUsername").textContent = currentUser.username;
+      document.getElementById("headerLevel").textContent = badgeText;
 
-      document.getElementById("modalUsername").textContent = userAccount.username;
-      document.getElementById("modalUid").textContent = userAccount.uid;
-      document.getElementById("modalLevel").textContent = `${info.rank} (Lv.${info.level} · ${userAccount.xp} XP)`;
-      document.getElementById("modalDownloads").textContent = userAccount.downloads || 0;
+      document.getElementById("modalUsername").textContent = currentUser.username;
+      document.getElementById("modalEmail").textContent = currentUser.email;
+      document.getElementById("modalUid").textContent = currentUser.uid;
+      document.getElementById("modalTier").textContent = currentUser.tier === "Developer" ? "Developer (ARIK[TGY])" : "Free";
+      document.getElementById("modalLevel").textContent = `${info.rank} (Lv.${info.level} · ${currentUser.xp || 0} XP)`;
+      document.getElementById("modalDownloads").textContent = currentUser.downloads || 0;
       document.getElementById("modalXpFill").style.width = `${info.percent}%`;
     }
 
     function openAccountModal() {
-      document.getElementById("inputUsername").value = userAccount.username === "Guest" ? "" : userAccount.username;
-      document.getElementById("inputEmail").value = userAccount.email || "";
-      document.getElementById("inputTier").value = userAccount.tier || "Free";
       renderAccountUI();
       document.getElementById("accountModal").classList.add("open");
     }
@@ -752,47 +954,20 @@
       if (e.target.id === "accountModal") closeAccountModal();
     }
 
-    function saveAccount(e) {
-      e.preventDefault();
-      const username = document.getElementById("inputUsername").value.trim() || "Member RTGY";
-      const email = document.getElementById("inputEmail").value.trim().toLowerCase();
-      let tier = document.getElementById("inputTier").value;
-
-      if (email === "arikstor999@gmail.com" || username.toLowerCase().includes("arik[tgy]")) {
-        tier = "Developer";
-      }
-
-      userAccount.username = username;
-      userAccount.email = email;
-      userAccount.tier = tier;
-      saveAccountStorage();
-      showToast(`Akun ${username} tersimpan`);
-      closeAccountModal();
-    }
-
-    function resetAccount() {
-      userAccount = {
-        uid: generateUid(),
-        username: "Guest",
-        email: "",
-        tier: "Free",
-        xp: 0,
-        downloads: 0
-      };
-      saveAccountStorage();
-      openAccountModal();
-      showToast("Akun & UID baru dibuat");
-    }
-
     function copyUid() {
-      navigator.clipboard?.writeText(userAccount.uid);
-      showToast("UID disalin ke clipboard");
+      if (!currentUser) return;
+      navigator.clipboard?.writeText(currentUser.uid);
+      showToast("UID disalin");
     }
 
     function rewardDownload(title) {
-      userAccount.downloads = (userAccount.downloads || 0) + 1;
-      userAccount.xp = (userAccount.xp || 0) + 15;
-      saveAccountStorage();
+      if (!currentUser) return;
+      const db = getUsersDB();
+      currentUser.downloads = (currentUser.downloads || 0) + 1;
+      currentUser.xp = (currentUser.xp || 0) + 15;
+      db[currentUser.email] = currentUser;
+      saveUsersDB(db);
+      renderAccountUI();
       showToast(`+15 XP untuk unduhan ${title}`);
     }
 
@@ -901,8 +1076,7 @@
       });
     });
 
-    renderAccountUI();
-    loadData();
+    checkSession();
   </script>
 </body>
 </html>
