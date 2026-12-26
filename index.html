@@ -15,6 +15,7 @@
       --accent: #22c55e;
       --accent-dark: #16a34a;
       --accent-soft: rgba(34, 197, 94, 0.14);
+      --gold: #eab308;
     }
 
     * {
@@ -41,7 +42,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 17, 16, 0.92);
+      background: rgba(15, 17, 16, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 0;
@@ -51,7 +52,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -60,6 +61,7 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
+      min-width: 0;
     }
 
     .logo-badge {
@@ -70,22 +72,52 @@
       letter-spacing: 0.5px;
       padding: 7px 9px;
       border-radius: 10px;
+      flex-shrink: 0;
     }
 
     .brand-name {
       display: flex;
       flex-direction: column;
       line-height: 1.1;
+      min-width: 0;
     }
 
     .brand-name strong {
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-name span {
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .account-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .account-chip .lvl-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
     }
 
     /* Search */
@@ -195,13 +227,14 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
     }
 
     .featured-body {
@@ -234,6 +267,8 @@
       padding: 9px 18px;
       border-radius: 999px;
       white-space: nowrap;
+      border: none;
+      cursor: pointer;
       transition: background 0.15s;
     }
 
@@ -315,6 +350,7 @@
       background: rgba(15, 17, 16, 0.96);
       border-top: 1px solid var(--border);
       backdrop-filter: blur(10px);
+      z-index: 20;
     }
 
     .bottom-nav-inner {
@@ -338,6 +374,175 @@
     .nav-item.active {
       color: var(--accent);
     }
+
+    /* Account Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-size: 16px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .profile-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .profile-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .xp-bar {
+      width: 100%;
+      height: 8px;
+      background: #101311;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .xp-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--accent);
+      border: none;
+      color: #07120a;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #131815;
+      color: var(--text);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -351,6 +556,10 @@
           <span>Katalog Game & APK</span>
         </div>
       </a>
+      <button class="account-chip" id="headerAccountBtn" onclick="openAccountModal()">
+        <span id="headerUsername">Guest</span>
+        <span class="lvl-pill" id="headerLevel">Lv.1</span>
+      </button>
     </div>
   </header>
 
@@ -380,21 +589,234 @@
     <div class="list" id="listContainer"></div>
 
     <div class="disclaimer">
-      ℹ️ <strong>Cara Download:</strong> Klik tombol <strong>Unduh</strong>, kamu akan diarahkan ke halaman verifikasi (SafelinkU) sebentar sebelum masuk ke link file asli.
+      ℹ️ <strong>Cara Download:</strong> Klik tombol <strong>Unduh</strong> untuk menambah XP akunmu, lalu kamu akan diarahkan ke halaman verifikasi (SafelinkU) sebelum masuk ke link file asli.
     </div>
   </main>
 
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <div class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">🏠<br>Beranda</div>
-      <div class="nav-item" onclick="document.getElementById('searchInput').focus()">🔍<br>Jelajah</div>
-      <div class="nav-item" onclick="alert('Kirim request game lewat WA / Telegram admin RTGY!')">➕<br>Request</div>
+      <div class="nav-item active" id="navHome" onclick="setNav('home')">🏠<br>Beranda</div>
+      <div class="nav-item" id="navAccount" onclick="setNav('account')">👤<br>Akun</div>
+      <div class="nav-item" id="navRequest" onclick="setNav('request')">➕<br>Request</div>
     </div>
   </nav>
 
+  <!-- Modal Akun / Login / Daftar -->
+  <div class="modal-backdrop" id="accountModal" onclick="handleBackdropClick(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Akun & Level RTGY</h3>
+        <button class="close-btn" onclick="closeAccountModal()">✕</button>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-row">
+          <span>Username</span>
+          <strong id="modalUsername">-</strong>
+        </div>
+        <div class="profile-row">
+          <span>UID</span>
+          <span class="mono" id="modalUid">-</span>
+        </div>
+        <div class="profile-row">
+          <span>Tier / Level</span>
+          <strong id="modalLevel">-</strong>
+        </div>
+        <div class="profile-row">
+          <span>Total Download</span>
+          <strong id="modalDownloads">0</strong>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="modalXpFill"></div>
+        </div>
+      </div>
+
+      <form id="accountForm" onsubmit="saveAccount(event)">
+        <div class="form-group">
+          <label for="inputUsername">Username / Nama Akun</label>
+          <input type="text" id="inputUsername" placeholder="Contoh: Tuan Arik" required />
+        </div>
+        <div class="form-group">
+          <label for="inputEmail">Email (opsional, untuk deteksi Developer)</label>
+          <input type="email" id="inputEmail" placeholder="arikstor999@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label for="inputTier">Mode Akun</label>
+          <select id="inputTier">
+            <option value="Free">Free</option>
+            <option value="Premium">Premium</option>
+            <option value="Developer">Developer (ARIK[TGY])</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="copyUid()">Salin UID</button>
+          <button type="button" class="btn-secondary" onclick="resetAccount()">Reset Akun</button>
+          <button type="submit" class="btn-primary">Simpan / Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
+    const STORAGE_KEY = "rtgy_account_v1";
+    const FALLBACK_IMG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+          <rect width="640" height="360" fill="#181b19"/>
+          <rect x="24" y="24" width="592" height="312" rx="18" fill="#202421" stroke="#2a2f2c" stroke-width="2"/>
+          <text x="320" y="172" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="28" font-weight="800">RTGY CATALOG</text>
+          <text x="320" y="208" text-anchor="middle" fill="#98a29d" font-family="system-ui,sans-serif" font-size="16">Preview gambar belum tersedia</text>
+        </svg>`
+      );
+
     let allItems = [];
     let currentCategory = "Semua";
+    let userAccount = initAccount();
+
+    function generateUid() {
+      const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+      return `RTGY-${Date.now().toString(36).toUpperCase()}-${rand}`;
+    }
+
+    function computeLevel(xp, tier) {
+      const level = Math.floor(xp / 50) + 1;
+      const xpInLevel = xp % 50;
+      const percent = Math.min(100, Math.round((xpInLevel / 50) * 100));
+      let rank = "Bronze";
+      if (tier === "Developer") rank = "Developer";
+      else if (level >= 10) rank = "Mythic";
+      else if (level >= 6) rank = "Gold";
+      else if (level >= 3) rank = "Silver";
+      return { level, rank, percent };
+    }
+
+    function initAccount() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.uid) return parsed;
+        }
+      } catch (_) {}
+
+      const fresh = {
+        uid: generateUid(),
+        username: "Guest",
+        email: "",
+        tier: "Free",
+        xp: 0,
+        downloads: 0
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function saveAccountStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userAccount));
+      renderAccountUI();
+    }
+
+    function renderAccountUI() {
+      const info = computeLevel(userAccount.xp || 0, userAccount.tier || "Free");
+      const displayLabel =
+        userAccount.tier === "Developer"
+          ? `${userAccount.username} · DEV`
+          : userAccount.username;
+
+      document.getElementById("headerUsername").textContent = displayLabel;
+      document.getElementById("headerLevel").textContent = `Lv.${info.level}`;
+
+      document.getElementById("modalUsername").textContent = userAccount.username;
+      document.getElementById("modalUid").textContent = userAccount.uid;
+      document.getElementById("modalLevel").textContent = `${info.rank} (Lv.${info.level} · ${userAccount.xp} XP)`;
+      document.getElementById("modalDownloads").textContent = userAccount.downloads || 0;
+      document.getElementById("modalXpFill").style.width = `${info.percent}%`;
+    }
+
+    function openAccountModal() {
+      document.getElementById("inputUsername").value = userAccount.username === "Guest" ? "" : userAccount.username;
+      document.getElementById("inputEmail").value = userAccount.email || "";
+      document.getElementById("inputTier").value = userAccount.tier || "Free";
+      renderAccountUI();
+      document.getElementById("accountModal").classList.add("open");
+    }
+
+    function closeAccountModal() {
+      document.getElementById("accountModal").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "accountModal") closeAccountModal();
+    }
+
+    function saveAccount(e) {
+      e.preventDefault();
+      const username = document.getElementById("inputUsername").value.trim() || "Member RTGY";
+      const email = document.getElementById("inputEmail").value.trim().toLowerCase();
+      let tier = document.getElementById("inputTier").value;
+
+      if (email === "arikstor999@gmail.com" || username.toLowerCase().includes("arik[tgy]")) {
+        tier = "Developer";
+      }
+
+      userAccount.username = username;
+      userAccount.email = email;
+      userAccount.tier = tier;
+      saveAccountStorage();
+      showToast(`Akun ${username} tersimpan`);
+      closeAccountModal();
+    }
+
+    function resetAccount() {
+      userAccount = {
+        uid: generateUid(),
+        username: "Guest",
+        email: "",
+        tier: "Free",
+        xp: 0,
+        downloads: 0
+      };
+      saveAccountStorage();
+      openAccountModal();
+      showToast("Akun & UID baru dibuat");
+    }
+
+    function copyUid() {
+      navigator.clipboard?.writeText(userAccount.uid);
+      showToast("UID disalin ke clipboard");
+    }
+
+    function rewardDownload(title) {
+      userAccount.downloads = (userAccount.downloads || 0) + 1;
+      userAccount.xp = (userAccount.xp || 0) + 15;
+      saveAccountStorage();
+      showToast(`+15 XP untuk unduhan ${title}`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function setNav(tab) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (tab === "home") {
+        document.getElementById("navHome").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (tab === "account") {
+        document.getElementById("navAccount").classList.add("active");
+        openAccountModal();
+      } else if (tab === "request") {
+        document.getElementById("navRequest").classList.add("active");
+        alert("Kirim request game lewat WA / Telegram admin RTGY!");
+      }
+    }
 
     async function loadData() {
       try {
@@ -413,9 +835,9 @@
       const filtered = allItems.filter(item => {
         const matchCat = currentCategory === "Semua" || item.category === currentCategory;
         const matchSearch =
-          item.title.toLowerCase().includes(keyword) ||
-          item.dev.toLowerCase().includes(keyword) ||
-          item.category.toLowerCase().includes(keyword);
+          (item.title || "").toLowerCase().includes(keyword) ||
+          (item.dev || "").toLowerCase().includes(keyword) ||
+          (item.category || "").toLowerCase().includes(keyword);
         return matchCat && matchSearch;
       });
 
@@ -432,10 +854,12 @@
       }
 
       const featured = filtered.find(i => i.featured) || filtered[0];
+      const safeFeaturedImg = featured.thumbnail || FALLBACK_IMG;
+
       featuredEl.innerHTML = `
         <div class="featured-card">
           <div class="featured-img-wrap">
-            <img src="${featured.thumbnail}" alt="${featured.title}" />
+            <img src="${safeFeaturedImg}" alt="${featured.title}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
             ${featured.badge ? `<span class="badge">${featured.badge}</span>` : ""}
           </div>
           <div class="featured-body">
@@ -443,25 +867,26 @@
               <h3>${featured.title}</h3>
               <p>${featured.dev} · ${featured.size}</p>
             </div>
-            <a class="btn-download" href="${featured.downloadUrl}" target="_blank" rel="noopener noreferrer">Unduh</a>
+            <a class="btn-download" href="${featured.downloadUrl}" target="_blank" rel="noopener noreferrer" onclick="rewardDownload('${featured.title.replace(/'/g, "")}')">Unduh</a>
           </div>
         </div>
       `;
 
       listEl.innerHTML = filtered
-        .map(
-          (item, index) => `
-          <div class="list-item">
-            <div class="rank">${index + 1}</div>
-            <img class="thumb" src="${item.thumbnail}" alt="${item.title}" />
-            <div class="item-info">
-              <h3>${item.title}</h3>
-              <p>${item.category} · ${item.size} · ${item.dev}</p>
+        .map((item, index) => {
+          const safeThumb = item.thumbnail || FALLBACK_IMG;
+          return `
+            <div class="list-item">
+              <div class="rank">${index + 1}</div>
+              <img class="thumb" src="${safeThumb}" alt="${item.title}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+              <div class="item-info">
+                <h3>${item.title}</h3>
+                <p>${item.category} · ${item.size} · ${item.dev}</p>
+              </div>
+              <a class="btn-download" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" onclick="rewardDownload('${item.title.replace(/'/g, "")}')">Unduh</a>
             </div>
-            <a class="btn-download" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer">Unduh</a>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
     }
 
@@ -476,6 +901,7 @@
       });
     });
 
+    renderAccountUI();
     loadData();
   </script>
 </body>
