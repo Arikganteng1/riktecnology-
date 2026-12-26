@@ -1,42 +1,38 @@
 [
   {
-    "title": "Rent Please MOD",
-    "dev": "v3.0.3",
-    "category": "Games",
+    "title": "WINK MOD",
+    "dev": "TERBARU",
     "size": "128 MB",
+    "category": "Android Apps",
     "badge": "PILIHAN RTGY",
     "featured": true,
     "thumbnail": "./7d847802c4548252414972023fd70a2f.jpg",
-    "downloadUrl": "https://sfl.gl/U5sTul"
+    "instantUrl": "https://move2link.co/81366df",
+    "instantPrice": "Rp2.000",
+    "freeUrl": "https://sfl.gl/Lv8MQ"
   },
   {
     "title": "Contoh Game Bola",
     "dev": "v2.1.0",
-    "category": "Games",
     "size": "240 MB",
+    "category": "Games",
     "badge": "POPULER",
     "featured": false,
-    "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80",
-    "downloadUrl": "https://sfl.gl/ganti-dengan-link-safelinku-kamu"
+    "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&q=80",
+    "instantUrl": "https://move2link.co/ganti-link-bola",
+    "instantPrice": "Rp2.000",
+    "freeUrl": "https://linku.to/ganti-link-bola"
   },
   {
     "title": "Contoh Aplikasi Editor",
     "dev": "v1.4.2",
-    "category": "Android Apps",
     "size": "65 MB",
-    "badge": "RINGAN",
+    "category": "Android Apps",
+    "badge": "TOOLS",
     "featured": false,
-    "thumbnail": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80",
-    "downloadUrl": "https://sfl.gl/ganti-dengan-link-safelinku-kamu"
-  },
-  {
-    "title": "Contoh Tools Booster",
-    "dev": "v1.0.0",
-    "category": "Tools",
-    "size": "12 MB",
-    "badge": "BARU",
-    "featured": false,
-    "thumbnail": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
-    "downloadUrl": "https://sfl.gl/ganti-dengan-link-safelinku-kamu"
+    "thumbnail": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+    "instantUrl": "https://move2link.co/ganti-link-editor",
+    "instantPrice": "Rp2.000",
+    "freeUrl": "https://linku.to/ganti-link-editor"
   }
 ]
